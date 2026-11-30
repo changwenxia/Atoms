@@ -1,0 +1,9 @@
+{
+  "description": "Atoms 中文首页复刻：React + Vite + Tailwind 前端，接入 Atoms 云登录。",
+  "required_fields": [],
+  "required_files": ["README.md", "src/App.jsx", "src/main.tsx", "index.html"],
+  "lang": "javascript",
+  "framework": "react",
+  "name": "react-vite-tailwind",
+  "scene": "default_web_project"
+}

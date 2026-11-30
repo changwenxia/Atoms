@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink-900 antialiased;
+  }
+  ::selection {
+    background: rgb(66 103 255 / 0.35);
+  }
+  /* Soft focus: a translucent brand halo instead of a hard outline. */
+  :focus-visible {
+    @apply outline-none ring-[3px] ring-brand-500/40;
+  }
+  textarea:focus,
+  textarea:focus-visible,
+  input:focus,
+  input:focus-visible {
+    @apply outline-none ring-0;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-semibold text-canvas transition hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/15 !bg-transparent px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:border-ink-900/40;
+  }
+  .soft-focus-within {
+    @apply transition focus-within:border-brand-500/40 focus-within:shadow-[0_0_0_4px_rgba(66,103,255,0.14)];
+  }
+  .soft-focus {
+    @apply transition focus:border-brand-500/40 focus:shadow-[0_0_0_4px_rgba(66,103,255,0.14)];
+  }
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl;
+  }
+  .section-lead {
+    @apply mt-4 text-base leading-relaxed text-ink-500 sm:text-lg;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 25px;
+  background-color: rgba(244, 244, 241, 0.18);
+}
